@@ -1,22 +1,14 @@
-import { fetchArticle, FALLBACK_ARTICLES } from '../../../api';
+import { fetchArticle } from '../../../api';
 import ArticleView from '../../../components/ArticleView';
 import Navigation from '../../../components/Navigation';
-import Link from 'next/link';
+import { notFound } from 'next/navigation';
 
 export const dynamic = 'force-dynamic';
 
 export default async function ArticlePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  let article = await fetchArticle(parseInt(id, 10)).catch(() => null);
-
-  if (!article) {
-    article = FALLBACK_ARTICLES.find(a => a.id === parseInt(id, 10)) || null;
-  }
-
-  if (!article) {
-    // If not found in API or fallbacks, default to the first fallback just to guarantee rendering something
-    article = FALLBACK_ARTICLES[0];
-  }
+  const article = await fetchArticle(parseInt(id, 10)).catch(() => null);
+  if (!article) notFound();
 
   return (
     <div style={{ padding: '0px', width: '100%', minHeight: '100vh', background: 'var(--bg-deep)' }}>
