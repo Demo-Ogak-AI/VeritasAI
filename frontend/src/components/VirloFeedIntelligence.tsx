@@ -22,10 +22,10 @@ export default function VirloFeedIntelligence({ articles }: Props) {
       <div className="virlo-feed-intel" style={{ opacity: 0.8, borderStyle: 'dashed' }}>
         <div className="virlo-intel-header">
           <span className="virlo-brand-icon">V</span>
-          <span style={{ letterSpacing: '0.05em' }}>Virlo Viral Intelligence // System Standby</span>
+          <span style={{ letterSpacing: '0.05em' }}>Popular topics are unavailable</span>
         </div>
         <p style={{ fontSize: 11, color: 'var(--text-muted)', margin: '4px 0 0' }}>
-          Connect your <strong>Virlo.ai</strong> API key to enable real-time trend enrichment and orbital social signals.
+          The site owner can connect Virlo.ai to show popular topics from social media.
         </p>
       </div>
     );
@@ -36,8 +36,8 @@ export default function VirloFeedIntelligence({ articles }: Props) {
       <div className="virlo-intel-header">
         <div className="virlo-brand-icon">V</div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <span style={{ fontWeight: 800, letterSpacing: '0.08em' }}>Virlo Viral Intelligence</span>
-          <span style={{ fontSize: 9, color: 'var(--text-muted)', letterSpacing: '0.05em' }}>Powered by Virlo.ai · Live Global Signal Aggregation</span>
+          <span style={{ fontWeight: 800, letterSpacing: '0.08em' }}>Popular topics</span>
+          <span style={{ fontSize: 9, color: 'var(--text-muted)', letterSpacing: '0.05em' }}>From Virlo.ai</span>
         </div>
         <div className="status-pulse" style={{ marginLeft: 'auto', background: 'var(--green)', width: 6, height: 6, borderRadius: '50%', boxShadow: '0 0 8px var(--green)' }} />
       </div>
@@ -46,11 +46,11 @@ export default function VirloFeedIntelligence({ articles }: Props) {
           <div key={i} className="virlo-trend-card">
             <div className="virlo-trend-info">
               <span className="virlo-trend-name">#{t.hashtag}</span>
-              <div className="virlo-trend-pulse">↑ peaking</div>
+              <div className="virlo-trend-pulse">↑ getting popular</div>
             </div>
             <div className="virlo-trend-stats">
               <span className="virlo-stat-val">{(t.total_views / 1e6).toFixed(1)}M</span>
-              <span className="virlo-stat-label">pulse reach</span>
+              <span className="virlo-stat-label">views</span>
             </div>
           </div>
         ))}

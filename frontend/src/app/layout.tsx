@@ -3,8 +3,8 @@ import '../index.css';
 import '../App.css';
 
 export const metadata: Metadata = {
-  title: 'Veritas AI — Intelligence Wire',
-  description: 'AI-native journalism with radical editorial transparency.',
+  title: 'Veritas AI News',
+  description: 'News stories written by AI, with links to the reports behind them.',
 };
 
 export default function RootLayout({

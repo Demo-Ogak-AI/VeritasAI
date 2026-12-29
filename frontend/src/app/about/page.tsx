@@ -8,46 +8,40 @@ export default function AboutPage() {
           <div className="masthead-brand">
             <Link href="/" style={{ color: 'inherit', textDecoration: 'none' }}>
               <span className="brand-name">VERITAS</span>
-              <span className="brand-sub">Neural Newsroom</span>
+              <span className="brand-sub">News from around the world</span>
             </Link>
           </div>
           <div className="masthead-center">
-             <Link href="/" style={{ color: 'var(--amber)', textDecoration: 'none', fontWeight: 600, fontSize: 13, letterSpacing: '0.05em', textTransform: 'uppercase' }}>
-               ← Back to Feed
-             </Link>
+            <Link href="/" style={{ color: 'var(--amber)', textDecoration: 'none', fontWeight: 600, fontSize: 13, letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+              ← Back to News
+            </Link>
           </div>
         </div>
       </header>
 
       <div style={{ padding: '40px', maxWidth: 1000, margin: '0 auto' }}>
         <div className="about-section">
-          <h1>Veritas AI</h1>
-          <p className="about-subtitle">The Intelligence Wire — AI-native journalism with radical editorial transparency.</p>
+          <h1>About Veritas AI</h1>
+          <p className="about-subtitle">Computer-written news stories, with links to the reports behind them.</p>
 
           <div className="about-block">
-            <h2>Editorial Philosophy</h2>
+            <h2>How our news is made</h2>
             <p>
-              Veritas AI produces serious, trustworthy reporting generated entirely by AI — applying the rigour,
-              structure, and depth of world-class newsrooms. Every article is built on multi-source corroboration,
-              automated fact-validation, and bias detection. No human editor sits in the chain; the editorial
-              standards are baked into the pipeline itself.
-            </p>
-            <p>
-              We treat AI-generated journalism not as a novelty, but as a credibility challenge to be solved through
-              radical transparency: every article exposes its source trail, its validated facts, its confidence scores,
-              and its editorial flags — so readers can hold the reporting to account.
+              We collect reports from news outlets and public organizations, compare what they say,
+              then use a computer program to write a story. Each story links to the reports it uses. The program can make
+              mistakes, so check the original reports before relying on an important claim.
             </p>
           </div>
 
           <div className="about-block">
-            <h2>The Editorial Pipeline</h2>
+            <h2>How a story is made</h2>
             <div className="pipeline-steps">
               {[
-                ['RSS Ingestion', 'Live feeds from 18 trusted sources — BBC, Reuters, The Guardian, NASA, WHO, ScienceDaily, arXiv, MIT Technology Review, Ars Technica, and more — are parsed and normalised into structured source records.'],
-                ['Fact Validation', 'Llama-3.3-70B extracts up to 8 key claims from the source material. Each fact is scored by corroboration count (1.0 = 3+ independent sources) and flagged if sources contradict.'],
-                ['Article Generation', 'A senior-correspondent persona writes a 500–700-word article with dateline, inverted-pyramid lede, three structured sections (Background · Key Developments · What It Means), and a pull quote — all grounded in the validated facts.'],
-                ['Bias & QC Evaluation', 'A second LLM pass scores neutrality and readability against Reuters editorial standards, and produces a list of specific editorial flags (e.g. "loaded language in paragraph 2").'],
-                ['Publishing', 'The article is published with its full provenance record: source trail, validated facts, confidence scores, depth meter, neutrality gauge, and editorial flags — all visible to readers.'],
+                ['Find new reports', 'We check news from the BBC, Reuters, The Guardian, NASA, WHO, ScienceDaily, MarketWatch, Yahoo Finance, The Verge, Ars Technica, MIT Technology Review, and MedlinePlus.'],
+                ['Compare the facts', 'We look for claims that appear in more than one report and note when reports disagree. This does not prove that a claim is true.'],
+                ['Write the story', 'AI writes a story using the reports we found. It can still leave out details or get things wrong.'],
+                ['Review the writing', 'AI looks for one-sided wording and unclear sentences. This check can miss problems.'],
+                ['Show the reports', 'Every story links to its original reports and shows how many reports support its claims.'],
               ].map(([title, desc], i) => (
                 <div key={i} className="pipeline-step">
                   <span className="step-num" style={{
@@ -63,30 +57,28 @@ export default function AboutPage() {
           </div>
 
           <div className="about-block">
-            <h2>Transparency Metrics Explained</h2>
-            <p><strong>Confidence Score</strong> — Average confidence across all validated facts (1.0 = corroborated by 3+ independent sources; 0.6 = single-source claim).</p>
-            <p><strong>Depth Meter (1–5)</strong> — Maximum independent-source corroboration for any single claim. A depth of 3+ indicates strong multi-source verification.</p>
-            <p><strong>Neutrality Score</strong> — LLM assessment against Reuters standards. 85%+ = neutral; 70–84% = mild lean; below 70% = flagged for editorial review.</p>
-            <p><strong>Readability Score</strong> — Clarity and journalistic quality of the prose: active voice, sentence variety, absence of jargon.</p>
-            <p><strong>Editorial Flags</strong> — Specific issues identified by the bias evaluator, such as "loaded language" or "missing official response."</p>
+            <h2>What the scores mean</h2>
+            <p><strong>Story support</strong> — An estimate of how well reports support the story’s claims. A high score does not prove a claim is true.</p>
+            <p><strong>Reports backing a claim</strong> — Shows how many reports support a claim, up to five.</p>
+            <p><strong>Fairness score</strong> — An estimate of whether the story uses one-sided wording. It can miss problems.</p>
+            <p><strong>Writing score</strong> — An estimate of how clear the story is.</p>
+            <p><strong>Reader notes</strong> — Possible problems found, such as strong wording or a missing response.</p>
           </div>
 
           <div className="about-block">
-            <h2>Ask the Reporter</h2>
+            <h2>Ask about a story</h2>
             <p>
-              Each article includes an AI Q&A panel where you can interrogate the reporting. The AI answers only
-              from the article's content — it will not speculate, hallucinate, or add external information.
-              If the article doesn't address your question, it says so.
+              You can ask questions about a story. Answers use that story only. They may be wrong,
+              and it cannot answer questions the story does not cover.
             </p>
           </div>
 
           <div className="about-block">
-            <h2>Data Sources</h2>
+            <h2>Where the reports come from</h2>
             <p>
-              Veritas AI ingests exclusively from public RSS feeds operated by trusted institutions and outlets:
-              NASA, BBC, The Guardian, Reuters, WHO, ScienceDaily, arXiv, MarketWatch, Yahoo Finance,
-              The Verge, Ars Technica, MIT Technology Review, and MedlinePlus.
-              No paywalled, unverified, or social-media sources are used.
+              We use public reports from NASA, the BBC, The Guardian, Reuters, WHO, ScienceDaily,
+              MarketWatch, Yahoo Finance, The Verge, Ars Technica, MIT Technology Review, MedlinePlus,
+              and arXiv. We do not use paid reports or social media posts.
             </p>
           </div>
         </div>

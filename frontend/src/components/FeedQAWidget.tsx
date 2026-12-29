@@ -5,7 +5,7 @@ import { fetchFeedQA } from '../api';
 export default function FeedQAWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [chatHistory, setChatHistory] = useState<{role: 'user'|'ai', msg: string}[]>([
-    { role: 'ai', msg: "I'm the Veritas AI Senior Editor. Ask me anything about the global news breaking today." }
+    { role: 'ai', msg: "I'm the Veritas news assistant. Ask me about today's stories." }
   ]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
@@ -29,7 +29,7 @@ export default function FeedQAWidget() {
       const res = await fetchFeedQA(query);
       setChatHistory(prev => [...prev, { role: 'ai', msg: res.answer }]);
     } catch (err: any) {
-      setChatHistory(prev => [...prev, { role: 'ai', msg: `Connection error: ${err.message}` }]);
+      setChatHistory(prev => [...prev, { role: 'ai', msg: `Sorry, I could not reach the news site: ${err.message}` }]);
     } finally {
       setLoading(false);
     }
@@ -38,14 +38,14 @@ export default function FeedQAWidget() {
   return (
     <div className={`feed-qa-widget ${isOpen ? 'open' : ''}`}>
       <div className="qa-toggle-btn" onClick={() => setIsOpen(!isOpen)}>
-        {isOpen ? '✕ Close Editor Chat' : 'Ask the News Desk 💬'}
+        {isOpen ? '✕ Close chat' : 'Ask about the news 💬'}
       </div>
       
       {isOpen && (
         <div className="qa-chat-window">
           <div className="qa-chat-header">
-            <strong>🗞 Veritas AI Desk</strong>
-            <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Conversational Layer</span>
+            <strong>🗞 Veritas News</strong>
+            <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Ask a question</span>
           </div>
           
           <div className="qa-chat-history" ref={scrollRef}>
@@ -69,7 +69,7 @@ export default function FeedQAWidget() {
             <input 
               type="text" 
               className="qa-chat-input" 
-              placeholder="E.g., What are the main stories in tech?" 
+              placeholder="For example: What happened today?"
               value={input}
               onChange={e => setInput(e.target.value)}
             />

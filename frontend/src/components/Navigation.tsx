@@ -17,7 +17,7 @@ export default function Navigation({ activeCategory }: { activeCategory?: string
         <div className="masthead-brand">
           <Link href="/" style={{ color: 'inherit', textDecoration: 'none' }}>
             <span className="brand-name">VERITAS</span>
-            <span className="brand-sub">Neural Newsroom</span>
+            <span className="brand-sub">News from around the world</span>
           </Link>
         </div>
 
@@ -25,13 +25,13 @@ export default function Navigation({ activeCategory }: { activeCategory?: string
           <span className="masthead-date">{now}</span>
           <div className="masthead-badge">
             <span className="live-dot" />
-            Live · AI-Generated · Fully Transparent
+            Computer-written · Links to reports
           </div>
         </div>
 
         <nav className="masthead-nav">
           <Link href="/" className={`nav-btn ${!activeCategory ? 'active' : ''}`}>
-            Feed
+            News
           </Link>
           <Link href="/about" className="nav-btn">
             About

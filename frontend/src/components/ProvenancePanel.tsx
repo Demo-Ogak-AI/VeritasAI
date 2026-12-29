@@ -74,7 +74,7 @@ export default function ProvenancePanel({ article }: Props) {
       {/* Editorial Scores */}
       <div className="prov-section">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-          <div className="prov-section-title" style={{ marginBottom: 0 }}>Editorial Integrity</div>
+          <div className="prov-section-title" style={{ marginBottom: 0 }}>Story review</div>
         </div>
 
         {meta?.human_override && (
@@ -83,7 +83,7 @@ export default function ProvenancePanel({ article }: Props) {
             padding: 12, marginBottom: 16, display: 'flex', flexDirection: 'column', gap: 4
           }}>
             <div style={{ fontSize: 10, color: 'var(--gold)', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-              ✦ Human Verified Override
+              ✦ Changed by an editor
             </div>
             <div style={{ fontSize: 12, color: 'var(--text-primary)' }}>
               {meta.human_override.note}
@@ -93,7 +93,7 @@ export default function ProvenancePanel({ article }: Props) {
 
         <div className="metrics-grid">
           <div className="metric-card">
-            <span className="metric-label">{meta?.human_override ? 'Human Confidence' : 'Fact Confidence'}</span>
+            <span className="metric-label">{meta?.human_override ? 'Editor rating' : 'Story support'}</span>
             <div className="metric-value" style={{ color: meta?.human_override ? 'var(--gold)' : confColor(article.aggregate_confidence ?? 0) }}>
               {Math.round((article.aggregate_confidence ?? 0) * 100)}%
             </div>
@@ -102,7 +102,7 @@ export default function ProvenancePanel({ article }: Props) {
             </div>
           </div>
           <div className="metric-card">
-            <span className="metric-label">Neutrality Score</span>
+            <span className="metric-label">Fairness score</span>
             <div className="metric-value" style={{ color: biasColor }}>
               {Math.round((article.bias_score ?? 0.88) * 100)}%
             </div>
@@ -116,12 +116,12 @@ export default function ProvenancePanel({ article }: Props) {
       {/* Virlo trend signals details */}
       {trendTags.length > 0 && (
         <div className="prov-section virlo-intel-section">
-          <div className="prov-section-title v-brand">Viral Momentum Signals</div>
+          <div className="prov-section-title v-brand">Popular topics</div>
           <div className="trend-radar-list">
             {trendTags.map((tag: any, i: number) => (
               <div key={i} className="trend-radar-item">
                 <span className="trend-tag">#{tag.hashtag}</span>
-                <span className="trend-views">{(tag.total_views / 1e6).toFixed(1)}M pulse</span>
+                <span className="trend-views">{(tag.total_views / 1e6).toFixed(1)}M views</span>
               </div>
             ))}
           </div>
@@ -131,12 +131,14 @@ export default function ProvenancePanel({ article }: Props) {
       {/* Virlo Orbit Analysis */}
       {orbitId && (
         <div className="prov-section virlo-orbit-section">
-          <div className="prov-section-title v-brand">Orbit AI Discovery</div>
+          <div className="prov-section-title v-brand">Social media search</div>
           <div className="orbit-status-line">
             <span className={`status-dot ${(!orbit || orbit?.data?.status === 'queued' || orbit?.data?.status === 'dispatched') ? 'pulse' : ''}`} data-status={orbit?.data?.status || 'dispatched'} />
-            {orbit?.data?.status ? orbit.data.status.toUpperCase() : 'INITIALIZING...'}
+            {orbit?.data?.status === 'completed' ? 'READY' :
+              orbit?.data?.status === 'failed' ? 'COULD NOT FINISH' :
+                orbit?.data?.status ? 'SEARCHING' : 'STARTING'}
             {(!orbit || orbit?.data?.status === 'queued' || orbit?.data?.status === 'dispatched') && (
-               <span className="orbit-loading-hint">Searching social signals...</span>
+               <span className="orbit-loading-hint">Looking for related posts...</span>
             )}
           </div>
           
@@ -165,13 +167,15 @@ export default function ProvenancePanel({ article }: Props) {
       {/* Verification Nodes Audit Trail */}
       {meta?.verification_nodes && meta.verification_nodes.length > 0 && (
         <div className="prov-section">
-          <div className="prov-section-title">Cryptographic Audit Trail</div>
+          <div className="prov-section-title">How this story was checked</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {meta.verification_nodes.map((node: any, i: number) => (
               <div key={i} style={{ padding: 12, background: 'var(--bg-elevated)', borderRadius: 'var(--radius-md)', borderLeft: `3px solid ${node.status === 'verified' ? 'var(--green)' : 'var(--amber)'}` }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
                   <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)' }}>{node.method}</span>
-                  <span style={{ fontSize: 12, color: node.status === 'verified' ? 'var(--green)' : 'var(--amber)', fontWeight: 600, textTransform: 'uppercase' }}>{Math.round(node.confidence * 100)}% {node.status}</span>
+                  <span style={{ fontSize: 12, color: node.status === 'verified' ? 'var(--green)' : 'var(--amber)', fontWeight: 600, textTransform: 'uppercase' }}>
+                    {Math.round(node.confidence * 100)}% {node.status === 'verified' ? 'checked' : node.status === 'flagged' ? 'needs review' : 'waiting'}
+                  </span>
                 </div>
                 <div style={{ fontSize: 13, color: 'var(--text-muted)' }}>{node.detail}</div>
               </div>
@@ -183,7 +187,7 @@ export default function ProvenancePanel({ article }: Props) {
       {/* Source Trail */}
       {sources.length > 0 && (
         <div className="prov-section">
-          <div className="prov-section-title">Source Corroboration</div>
+          <div className="prov-section-title">Reports used</div>
           <div className="source-trail-stack">
             {sources.map((src, i) => (
               <div key={i} className="source-trail-item">
@@ -198,7 +202,7 @@ export default function ProvenancePanel({ article }: Props) {
       {/* Validated facts */}
       {facts.length > 0 && (
         <div className="prov-section">
-          <div className="prov-section-title">Validated Facts ({facts.length})</div>
+          <div className="prov-section-title">Claims checked ({facts.length})</div>
           <div className="fact-list">
             {facts.map((fact: any, i: number) => (
               <div key={i} className="fact-item">
@@ -210,12 +214,12 @@ export default function ProvenancePanel({ article }: Props) {
                     {Math.round(fact.confidence * 100)}%
                   </span>
                   <span className="fact-corr">
-                    {fact.sources_corroborating} source{fact.sources_corroborating !== 1 ? 's' : ''}
+                    {fact.sources_corroborating} report{fact.sources_corroborating !== 1 ? 's' : ''}
                   </span>
                 </div>
                 <p className="fact-text">{fact.claim}</p>
                 {fact.contradiction && (
-                  <div className="contradiction-flag">⚠ Contradiction flagged</div>
+                  <div className="contradiction-flag">⚠ Reports disagree</div>
                 )}
               </div>
             ))}
@@ -226,7 +230,7 @@ export default function ProvenancePanel({ article }: Props) {
       {/* Editorial flags (if any) */}
       {flags.length > 0 && (
         <div className="prov-section">
-          <div className="prov-section-title">Editorial Flags</div>
+          <div className="prov-section-title">Notes for readers</div>
           <div className="editorial-flags-list">
             {flags.map((flag: string, i: number) => (
               <div key={i} className="editorial-flag">⚑ {flag}</div>

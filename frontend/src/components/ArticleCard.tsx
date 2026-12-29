@@ -18,9 +18,9 @@ function getConfColor(score: number) {
 }
 
 function getBiasLabel(score: number) {
-  if (score >= 0.85) return { label: 'Neutral',    color: 'var(--green)', bg: 'var(--green-dim)' };
-  if (score >= 0.70) return { label: 'Mild lean',  color: 'var(--amber)', bg: 'var(--amber-dim)' };
-  return               { label: 'Biased',      color: 'var(--red)',   bg: 'var(--red-dim)' };
+  if (score >= 0.85) return { label: 'Fairly balanced', color: 'var(--green)', bg: 'var(--green-dim)' };
+  if (score >= 0.70) return { label: 'Some one-sided wording', color: 'var(--amber)', bg: 'var(--amber-dim)' };
+  return               { label: 'Strongly one-sided', color: 'var(--red)', bg: 'var(--red-dim)' };
 }
 
 function formatTime(iso: string) {
@@ -82,12 +82,14 @@ export default function ArticleCard({ article, featured = false, onClick }: Prop
       {/* Top meta row */}
       <div className="card-meta-top">
         <span className="cat-badge" style={{ color: catStyle.color, background: catStyle.bg, borderColor: catStyle.color }}>
-          {article.category || 'General'}
+        {cat === 'geopolitics' ? 'World' : article.category || 'General'}
         </span>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <span className="reading-time-badge">{rt}</span>
           <span className="confidence-badge" style={{ color: confColor }}>
-            ✓ {Math.round((article.aggregate_confidence ?? 0) * 100)}%
+            <span title="Estimate of how many reports support the story">
+              ✓ {Math.round((article.aggregate_confidence ?? 0) * 100)}% supported by reports
+            </span>
           </span>
         </div>
       </div>
@@ -120,7 +122,7 @@ export default function ArticleCard({ article, featured = false, onClick }: Prop
         <span className="card-time">{formatTime(article.created_at)}</span>
         <div className="card-metrics">
           {/* Depth pips */}
-          <div className="mini-depth" title={`Corroboration depth: ${article.depth_meter}/5`}>
+          <div className="mini-depth" title={`Reports backing claims: ${article.depth_meter} of 5`}>
             {[1, 2, 3, 4, 5].map(n => (
               <div key={n} className={`depth-pip ${n <= (article.depth_meter ?? 1) ? 'filled' : ''}`} />
             ))}

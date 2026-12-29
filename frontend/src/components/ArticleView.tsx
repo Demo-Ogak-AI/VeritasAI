@@ -88,7 +88,7 @@ export default function ArticleView({ article: initialArticle }: { article: Arti
               {formatTime(article.created_at)}
             </span>
             <span style={{ fontSize: '12px', color: article.provenance_metadata?.human_override ? 'var(--gold)' : 'var(--green)', fontWeight: 600 }}>
-              {article.provenance_metadata?.human_override ? `✦ Human Verified` : `✓ ${Math.round((article.aggregate_confidence ?? 0) * 100)}% verified`}
+              {article.provenance_metadata?.human_override ? '✦ Editor reviewed' : `✓ ${Math.round((article.aggregate_confidence ?? 0) * 100)}% supported by reports`}
             </span>
           </div>
         </div>
@@ -135,7 +135,7 @@ export default function ArticleView({ article: initialArticle }: { article: Arti
 
         {article.provenance_metadata?.sources && article.provenance_metadata.sources.length > 0 && (
           <div style={{ marginTop: 40, paddingTop: 32, borderTop: '1px solid var(--border-default)' }}>
-            <h3 style={{ fontSize: 16, color: 'var(--text-primary)', marginBottom: 16, fontFamily: 'var(--font-serif)' }}>Original Sources</h3>
+            <h3 style={{ fontSize: 16, color: 'var(--text-primary)', marginBottom: 16, fontFamily: 'var(--font-serif)' }}>Reports used</h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               {article.provenance_metadata.sources.map((s, i) => (
                 <div key={i} style={{ padding: 16, background: 'var(--bg-elevated)', borderRadius: 'var(--radius-lg)' }}>
@@ -155,7 +155,7 @@ export default function ArticleView({ article: initialArticle }: { article: Arti
 
         <div className="provenance-sidebar">
           <div>
-            <div className="prov-section-title">Corroboration Depth</div>
+            <div className="prov-section-title">Reports backing each claim</div>
             <DepthMeter depth={article.depth_meter ?? 1} />
           </div>
 

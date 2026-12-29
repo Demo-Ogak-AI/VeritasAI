@@ -58,7 +58,7 @@ export default function DepthMeter({ depth, maxDepth = 5 }: Props) {
           {depth}/{maxDepth}
         </text>
       </svg>
-      <span className="depth-sublabel">Corroboration depth</span>
+      <span className="depth-sublabel">Reports backing a claim</span>
     </div>
   );
 }

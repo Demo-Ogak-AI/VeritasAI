@@ -171,12 +171,11 @@ def generate_article(
         {
             "role": "system",
             "content": (
-                "You are a senior international correspondent with 20 years at Reuters, the Financial Times, "
-                "and The Economist. You write with precision, authority, and narrative clarity. "
-                "Your structure is always inverted pyramid: most important fact first, context second, "
-                "analysis third. You use active voice, short declarative sentences, and no clichés. "
+                "You write clear news stories for general readers. Put the most important fact first. "
+                "Use common words, short sentences, and active voice. Avoid jargon, vague claims, and clichés. "
+                "If a specialist term is needed, explain it in simple words. "
                 "When citing facts, use direct journalistic attribution (e.g., 'Per Reuters latest report...' or 'According to data from NASA...') within the body text. "
-                "Every sentence serves the reader. You never pad or speculate beyond the evidence. "
+                "Use only facts supported by the reports. Do not guess or add filler. "
                 "Return ONLY valid JSON. No preamble, no explanation, no trailing text."
             )
         },
@@ -189,20 +188,21 @@ def generate_article(
                 "STRICT REQUIREMENTS:\n"
                 f"1. TITLE: Specific, informative, 8–14 words. Never vague. No clickbait.\n"
                 f"2. DATELINE: Format exactly as 'CITY, Country —' (pick the most relevant city and its country).\n"
-                "3. LEDE: One tight sentence, 25–40 words. Who, what, where, when, why. The most important fact first.\n"
+                "3. OPENING: One clear sentence, 25–40 words. Say who did what, where, when, and why when the reports explain it.\n"
                 "4. CONTENT: 500–700 words. Use EXACTLY these markdown section headers:\n"
                 "   ## Background\n"
                 "   (2–3 paragraphs of essential context and history)\n"
-                "   ## Key Developments\n"
-                "   (2–3 paragraphs on what happened, with specific details and figures)\n"
-                "   ## Strategic Outlook\n"
-                "   (1–2 paragraphs of analysis, long-term significance, and potential future scenarios)\n"
-                "5. PULL QUOTE: The single most powerful, quotable sentence from your article. Stand-alone. No attribution.\n"
-                "6. DIGEST: Exactly two sentences summarising the story for a reader with 15 seconds.\n\n"
+                "   ## What Happened\n"
+                "   (2–3 paragraphs with clear details and figures from the reports)\n"
+                "   ## What May Happen Next\n"
+                "   (1–2 paragraphs. State only what named people or reports expect. Do not guess.)\n"
+                "Use plain English throughout. Avoid technical terms and explain any that cannot be avoided.\n"
+                "5. PULL QUOTE: One clear sentence from the story. Do not add a quote that is not in the reports.\n"
+                "6. DIGEST: Exactly two short sentences that explain the story.\n\n"
                 "Return ONLY this JSON object:\n"
                 '{"title": "...", "dateline": "CITY, Country —", '
                 '"lede": "...", '
-                '"content": "## Background\\n\\nParagraph...\\n\\n## Key Developments\\n\\nParagraph...\\n\\n## Strategic Outlook\\n\\nParagraph...", '
+                '"content": "## Background\\n\\nParagraph...\\n\\n## What Happened\\n\\nParagraph...\\n\\n## What May Happen Next\\n\\nParagraph...", '
                 '"digest": "Sentence one. Sentence two.", '
                 '"pull_quote": "The most powerful sentence from the article.", '
                 '"word_count": 550}'

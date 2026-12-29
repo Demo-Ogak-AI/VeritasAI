@@ -266,10 +266,9 @@ def article_qa(article_id: int, body: QARequest):
         {
             "role": "system",
             "content": (
-                "You are the senior correspondent who reported and wrote this article. "
-                "Answer the reader's question concisely, factually, and only based on "
-                "what is in the article. Do not speculate or add external information. "
-                "If the article does not address the question, say so briefly."
+                "Answer in plain English using only the article. Use 2–4 short sentences. "
+                "Do not guess or add outside facts. Explain any specialist term simply. "
+                "If the article does not answer the question, say so."
             )
         },
         {
@@ -330,10 +329,9 @@ def global_feed_qa(body: QARequest):
         {
             "role": "system",
             "content": (
-                "You are the senior editor at Veritas AI looking at the live news desk. "
-                "Answer the reader's question comprehensively but concisely (2–3 sentences) "
-                "based ONLY on the current headlines context provided. "
-                "Do not speculate or hallucinate outside the given feed."
+                "Answer in plain English using only the headlines below. Use 2–3 short sentences. "
+                "Do not guess or add outside facts. Explain any specialist term simply. "
+                "If the headlines do not answer the question, say so."
             )
         },
         {

@@ -19,7 +19,7 @@ export default function EditorialControl({ article, onUpdate }: Props) {
 
   const handleOverride = async () => {
     if (!note.trim()) {
-      alert('Please provide an editorial note for this override.');
+      alert('Please add a note explaining this change.');
       return;
     }
     setLoading(true);
@@ -29,7 +29,7 @@ export default function EditorialControl({ article, onUpdate }: Props) {
       setNote('');
       setExpanded(false);
     } catch (err) {
-      alert('Failed to apply override. Check console for details.');
+      alert('Could not save your changes. Please try again.');
       console.error(err);
     } finally {
       setLoading(false);
@@ -46,7 +46,7 @@ export default function EditorialControl({ article, onUpdate }: Props) {
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <span style={{ fontSize: 16 }}>⚖️</span>
           <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--amber)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-            Editorial Oversight Console
+            Editor notes
           </span>
         </div>
         {!expanded && (
@@ -57,7 +57,7 @@ export default function EditorialControl({ article, onUpdate }: Props) {
               borderRadius: 4, fontSize: 11, fontWeight: 700, cursor: 'pointer' 
             }}
           >
-            OPEN OVERRIDE
+            EDIT STORY RATING
           </button>
         )}
       </div>
@@ -66,7 +66,7 @@ export default function EditorialControl({ article, onUpdate }: Props) {
         <div style={{ marginTop: 20 }}>
           <div style={{ marginBottom: 16 }}>
             <label style={{ display: 'block', fontSize: 11, color: 'var(--text-muted)', marginBottom: 8, textTransform: 'uppercase' }}>
-              Override Confidence ({Math.round(confidence * 100)}%)
+              Story rating ({Math.round(confidence * 100)}%)
             </label>
             <input 
               type="range" min="0" max="1" step="0.05" 
@@ -78,12 +78,12 @@ export default function EditorialControl({ article, onUpdate }: Props) {
 
           <div style={{ marginBottom: 16 }}>
             <label style={{ display: 'block', fontSize: 11, color: 'var(--text-muted)', marginBottom: 8, textTransform: 'uppercase' }}>
-              Editorial Verification Note
+              Editor note
             </label>
             <textarea 
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              placeholder="Explain the reason for this manual correction..."
+              placeholder="Why are you changing this rating?"
               style={{
                 width: '100%', minHeight: 80, background: 'var(--bg-deep)', border: '1px solid var(--border-default)',
                 borderRadius: 4, padding: 10, color: 'var(--text-primary)', fontSize: 13, resize: 'vertical'
@@ -103,7 +103,7 @@ export default function EditorialControl({ article, onUpdate }: Props) {
               disabled={loading}
               style={{ background: 'var(--gold)', color: '#000', border: 'none', padding: '6px 20px', borderRadius: 4, fontSize: 12, fontWeight: 700, cursor: 'pointer', opacity: loading ? 0.7 : 1 }}
             >
-              {loading ? 'APPLYING...' : 'COMMIT OVERRIDE'}
+              {loading ? 'SAVING...' : 'SAVE CHANGES'}
             </button>
           </div>
         </div>

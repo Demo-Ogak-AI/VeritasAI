@@ -22,7 +22,7 @@ export default function DigestStrip({ items, onItemClick }: Props) {
 
   return (
     <div className="digest-bar">
-      <span className="digest-label">DIGEST</span>
+      <span className="digest-label">QUICK READ</span>
       <div style={{ overflow: 'hidden', flex: 1 }}>
         <div className="digest-track">
           {doubled.map((item, i) => {
@@ -40,7 +40,7 @@ export default function DigestStrip({ items, onItemClick }: Props) {
                   style={{ background: CAT_COLORS[cat] || CAT_COLORS.general }}
                 />
                 <span className="digest-title">{item.title}</span>
-                <span className="digest-conf">
+                <span className="digest-conf" title={`Report agreement: ${Math.round((item.aggregate_confidence ?? 0) * 100)}%`}>
                   {Math.round((item.aggregate_confidence ?? 0) * 100)}%
                 </span>
               </div>

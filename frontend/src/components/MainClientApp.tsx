@@ -42,19 +42,6 @@ function ApiKeyBlockScreen() {
         pointerEvents: 'none',
       }} />
 
-      {/* 400 badge */}
-      <div style={{
-        fontFamily: 'var(--font-serif)',
-        fontSize: 96,
-        fontWeight: 900,
-        color: 'var(--red)',
-        opacity: 0.15,
-        lineHeight: 1,
-        letterSpacing: '-0.04em',
-        userSelect: 'none',
-        marginBottom: 8,
-      }}>400</div>
-
       {/* Lock icon */}
       <div style={{ fontSize: 48, marginBottom: 16 }}>&#128274;</div>
 
@@ -67,7 +54,7 @@ function ApiKeyBlockScreen() {
         color: 'var(--gold)',
         textTransform: 'uppercase',
         marginBottom: 24,
-      }}>Veritas AI — Intelligence Wire</div>
+      }}>Veritas AI News</div>
 
       {/* Headline */}
       <h1 style={{
@@ -79,7 +66,7 @@ function ApiKeyBlockScreen() {
         lineHeight: 1.3,
         marginBottom: 16,
       }}>
-        API Key Required
+        News writing is unavailable
       </h1>
 
       {/* Description */}
@@ -90,105 +77,26 @@ function ApiKeyBlockScreen() {
         lineHeight: 1.7,
         marginBottom: 32,
       }}>
-        This platform requires a <strong style={{ color: 'var(--text-primary)' }}>Groq API key</strong> to
-        power its AI-native editorial pipeline.&nbsp;
-        Add your key to the backend <code style={{
-          background: 'var(--bg-elevated)',
-          border: '1px solid var(--border-default)',
-          borderRadius: 4,
-          padding: '1px 6px',
-          fontSize: 13,
-          color: 'var(--amber)',
-        }}>.env</code> file and restart the server.
+        A required key is missing. Please ask the site owner to add it and restart the news site.
       </p>
 
-      {/* Instructions card */}
-      <div style={{
-        background: 'var(--bg-card)',
-        border: '1px solid var(--border-default)',
-        borderRadius: 'var(--radius-lg)',
-        padding: '24px 28px',
-        maxWidth: 480,
-        width: '100%',
-        marginBottom: 28,
-        textAlign: 'left',
-      }}>
-        <div style={{
-          fontSize: 10,
-          fontWeight: 700,
-          letterSpacing: '0.2em',
-          textTransform: 'uppercase',
-          color: 'var(--text-muted)',
-          marginBottom: 14,
-        }}>Setup instructions</div>
-
-        {[
-          ['1', 'Get a free key', 'Visit console.groq.com/keys and sign up'],
-          ['2', 'Open .env', 'backend/.env in this project'],
-          ['3', 'Add the key', 'GROQ_API_KEY=your_key_here'],
-          ['4', 'Restart server', 'uvicorn main:app --reload'],
-        ].map(([num, title, desc]) => (
-          <div key={num} style={{
-            display: 'flex',
-            gap: 14,
-            alignItems: 'flex-start',
-            marginBottom: 14,
-          }}>
-            <div style={{
-              width: 22,
-              height: 22,
-              borderRadius: '50%',
-              background: 'var(--red-dim)',
-              border: '1px solid var(--red)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: 10,
-              fontWeight: 700,
-              color: 'var(--red)',
-              flexShrink: 0,
-              marginTop: 1,
-            }}>{num}</div>
-            <div>
-              <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-primary)' }}>{title}</div>
-              <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 2 }}>{desc}</div>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* CTA */}
-      <a
-        href="https://console.groq.com/keys"
-        target="_blank"
-        rel="noopener noreferrer"
-        style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: 8,
-          background: 'var(--gold)',
-          color: '#07080D',
-          fontFamily: 'var(--font-sans)',
-          fontSize: 13,
-          fontWeight: 700,
-          padding: '10px 24px',
-          borderRadius: 'var(--radius-md)',
-          textDecoration: 'none',
-          letterSpacing: '0.05em',
-          textTransform: 'uppercase',
-        }}
-      >
-        Get Free Groq API Key →
-      </a>
-
-      <p style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 20 }}>
-        Free tier · 300 req/min · No credit card required
+      <p style={{ fontSize: 13, color: 'var(--text-muted)', marginTop: 20 }}>
+        The site owner can get an access key from Groq.
       </p>
     </div>
   );
 }
 
 const CATEGORIES = ['all', 'geopolitics', 'finance', 'environment', 'science', 'technology', 'health'];
+const CATEGORY_LABELS: Record<string, string> = {
+  all: 'All news',
+  geopolitics: 'World',
+  finance: 'Money',
+  environment: 'Environment',
+  science: 'Science',
+  technology: 'Technology',
+  health: 'Health',
+};
 
 // ── Skeleton loader ────────────────────────────────────────────────
 function SkeletonCard({ featured = false }: { featured?: boolean }) {
@@ -233,13 +141,9 @@ function ThemeToggle({ theme, toggle }: { theme: string, toggle: () => void }) {
 // ── Live Newsroom Desk (Command Center) ────────────────────────────
 function LiveNewsroomDesk() {
   const events = [
-    { type: 'scan', text: 'Ingesting RSS from 90+ global news wires...' },
-    { type: 'ai',   text: 'Llama-3.3-70B semantic extraction in progress...' },
-    { type: 'qc',   text: 'Cross-verifying claims across 18 independent nodes...' },
-    { type: 'ai',   text: 'Detecting linguistic bias & sentiment markers...' },
-    { type: 'sys',  text: 'Indexing cryptographic provenance records...' },
-    { type: 'scan', text: 'Virlo.ai scanning orbital trend signals...' },
-    { type: 'sys',  text: 'Optimizing vector embeddings for RAG retrieval...' },
+    'While you view this page, it checks for new stories every minute.',
+    'Each story links to the reports it uses.',
+    'Computer-written stories can be wrong. Check the linked reports.',
   ];
   
   const items = [...events, ...events]; // double for infinite loop
@@ -248,39 +152,19 @@ function LiveNewsroomDesk() {
     <div className="live-newsroom-desk">
       <div className="desk-label">
         <span style={{ fontSize: 14 }}>&#9889;</span>
-        <span>Live Tech Feed // Intelligence Wire</span>
+        <span>How news updates</span>
       </div>
 
       <div className="desk-ticker-container">
         <div className="desk-ticker">
           {items.map((ev, i) => (
             <div key={i} className="ticker-item">
-              <span className={`event-type type-${ev.type}`}>{ev.type.toUpperCase()}</span>
-              <span className="event-text">{ev.text}</span>
+              <span className="event-text">{ev}</span>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="desk-stats-group">
-        <div className="desk-stat">
-          <span className="stat-label">Neural Load</span>
-          <span className="stat-value">
-            <span className="stat-pulse" />
-            <span className="stat-val-num">84.2%</span>
-          </span>
-        </div>
-        <div className="desk-stat">
-          <span className="stat-label">Buffer Context</span>
-          <span className="stat-value">
-            <span className="stat-val-num">128k</span>
-          </span>
-        </div>
-        <div className="cron-timer">
-          <div className="timer-pulse" />
-          Next Scan: Pending...
-        </div>
-      </div>
     </div>
   );
 }
@@ -369,7 +253,7 @@ export default function MainClientApp({
       if (err?.message && err.message.toLowerCase().includes('groq_api_key')) {
         setApiKeyMissing(true);
       } else {
-        showToast('Could not reach the backend — is Render awake?');
+        showToast('The news service is not responding. Please try again in a moment.');
       }
     } finally {
       if (!background) setLoading(false);
@@ -419,12 +303,12 @@ export default function MainClientApp({
   const handleGenerate = async () => {
     if (pipelineRunning) return;
     setPipelineRunning(true);
-    showToast('⚡ Editorial pipeline starting — ingesting 90 live sources…');
+    showToast('Checking news sites for new stories…');
     stopPoll();
 
     try {
       await triggerFullPipeline();
-      showToast('✍ AI journalist is writing — articles will begin appearing shortly');
+      showToast('New stories are being prepared. They should appear here within a few minutes.');
 
       let prevCount = articles.length;
       let attempts = 0;
@@ -446,13 +330,13 @@ export default function MainClientApp({
               stopPoll();
               await loadAll('all');
               setPipelineRunning(false);
-              showToast('✓ Pipeline complete. All topics generated.');
+              showToast('New stories are ready.');
             }
           } catch { /* backend may be processing */ }
         }, 10000);
 
     } catch (e: any) {
-      showToast(e.message || 'Pipeline error — check Render logs.');
+      showToast(e.message || 'We could not prepare new stories. Please try again.');
       setPipelineRunning(false);
       stopPoll();
     }
@@ -482,17 +366,17 @@ export default function MainClientApp({
             </span>
             <span className="status-item">·</span>
             <span className="status-item">
-              <strong>{status.source_count}</strong> sources ingested
+              <strong>{status.source_count}</strong> news reports reviewed
             </span>
             <span className="status-item">·</span>
             <span className="status-item" style={{ color: 'var(--green)' }}>
-              ● API online
+              ● News service online
             </span>
             {pipelineRunning && (
               <>
                 <span className="status-item">·</span>
                 <span className="status-item" style={{ color: 'var(--amber)' }}>
-                  ⏳ Pipeline running
+                  ⏳ Checking for new stories
                 </span>
               </>
             )}
@@ -518,7 +402,7 @@ export default function MainClientApp({
                     onClick={() => handleCategorySwitch(cat)}
                     id={`cat-${cat}`}
                   >
-                    {cat === 'all' ? 'All Topics' : cat}
+                    {CATEGORY_LABELS[cat]}
                   </button>
                 ))}
               </div>
@@ -526,7 +410,7 @@ export default function MainClientApp({
               <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
                 <input 
                   type="text" 
-                  placeholder="Search coverage..." 
+                  placeholder="Search stories..."
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
                   style={{
@@ -545,8 +429,8 @@ export default function MainClientApp({
                   }}
                 >
                   <option value="newest">Latest Updates</option>
-                  <option value="confidence">Highest Confidence</option>
-                  <option value="depth">Max Corroboration Depth</option>
+                  <option value="confidence">Most reports agree</option>
+                  <option value="depth">Most reports back claims</option>
                 </select>
                 <button
                   onClick={() => setIsVirloModalOpen(true)}
@@ -573,17 +457,15 @@ export default function MainClientApp({
               ) : articles.length === 0 ? (
                 <div className="empty-state">
                   <div className="empty-masthead">VERITAS AI</div>
-                  <h3>Autonomous Newsroom Booting...</h3>
+                  <h3>No stories yet</h3>
                   <p className="empty-mission" style={{ color: 'var(--amber)', fontSize: '1.1rem', marginTop: '1rem' }}>
-                    <strong>Live Generation in Progress</strong>
+                    <strong>We are preparing the first stories.</strong>
                   </p>
                   <p className="empty-mission">
-                    Our AI is currently ingesting live feeds from global sources (Reuters, BBC, NASA) 
-                    and actively fact-checking claims to write new articles. 
+                    We are checking reports from news sites and comparing what they say.
                   </p>
                   <p className="empty-hint">
-                    Articles will automatically stream into this dashboard shortly. 
-                    Please leave this page open.
+                    New stories should appear here within a few minutes. You can leave this page and come back later.
                   </p>
                   <div style={{ marginTop: '2rem' }}>
                     <div className="pulse-loader" style={{ width: 40, height: 40, border: '3px solid var(--amber)', borderTopColor: 'transparent', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto' }}></div>
@@ -608,13 +490,13 @@ export default function MainClientApp({
         <div className="footer-inner">
           <span className="footer-brand">VERITAS AI</span>
           <span className="footer-copy">
-            Every article is AI-generated with full source transparency · {new Date().getFullYear()}
+            Stories are computer-written and link to their reports · {new Date().getFullYear()}
           </span>
           <span className="footer-copy">
-            Powered by the Veritas Orbital Pipeline
+            News sites are checked every 15 minutes by default.
           </span>
           <span className="footer-copy">
-            {status ? `${status.source_count} sources · ${status.article_count} articles` : 'Connecting…'}
+            {status ? `${status.source_count} reports checked · ${status.article_count} stories` : 'Loading news…'}
           </span>
         </div>
       </footer>
@@ -622,7 +504,7 @@ export default function MainClientApp({
       {modalLoading && (
         <div className="modal-overlay" style={{ alignItems: 'center', justifyContent: 'center' }}>
           <div style={{ color: 'var(--text-secondary)', fontFamily: 'var(--font-serif)', fontSize: 18 }}>
-            Navigating…
+            Opening story…
           </div>
         </div>
       )}
@@ -630,8 +512,8 @@ export default function MainClientApp({
       {isVirloModalOpen && (
         <div className="modal-overlay" onClick={() => setIsVirloModalOpen(false)}>
           <div className="modal-content" onClick={e => e.stopPropagation()} style={{ maxWidth: 600, padding: 32, borderRadius: 'var(--radius-lg)', background: 'var(--bg-card)', border: '1px solid var(--border-default)', zIndex: 1000 }}>
-            <h2 style={{marginTop: 0, fontFamily: 'var(--font-serif)', color: 'var(--text-primary)'}}>Platform Settings</h2>
-            <p style={{color: 'var(--text-muted)', fontSize: 14, marginBottom: 24}}>Manage external API integrations and pipeline extensions.</p>
+            <h2 style={{marginTop: 0, fontFamily: 'var(--font-serif)', color: 'var(--text-primary)'}}>Settings</h2>
+            <p style={{color: 'var(--text-muted)', fontSize: 14, marginBottom: 24}}>See popular topics from social media.</p>
             <VirloFeedIntelligence articles={articles} />
             <button
                onClick={() => setIsVirloModalOpen(false)}
@@ -643,7 +525,7 @@ export default function MainClientApp({
         </div>
       )}
 
-      {/* ── Feed Conversational Layer ── */}
+      {/* ── Ask about the news ── */}
       <FeedQAWidget />
 
       {/* ── Toast ── */}
