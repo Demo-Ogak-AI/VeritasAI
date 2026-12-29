@@ -3,7 +3,7 @@ name: Keep Render Alive
 on:
   schedule:
     - cron: '*/10 * * * *'   # every 10 minutes
-  workflow_dispatch:         # allows manual runs
+  workflow_dispatch:
 
 jobs:
   ping:
@@ -12,11 +12,13 @@ jobs:
       - name: Ping Render /health
         run: |
           echo "Pinging https://news-xvjj.onrender.com/health ..."
-          status=$(curl -s -o /dev/null -w "%{http_code}" https://news-xvjj.onrender.com/health)
+          
+          status=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 https://news-xvjj.onrender.com/health)
+          
           echo "HTTP Status: $status"
           
           if [ "$status" != "200" ]; then
-            echo "❌ Ping failed with status $status"
+            echo "❌ Keep-alive failed with status $status"
             exit 1
           fi
           
