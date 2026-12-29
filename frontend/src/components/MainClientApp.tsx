@@ -353,9 +353,9 @@ export default function MainClientApp({
     setTimeout(() => setToast(null), 6000);
   };
 
-  const loadAll = useCallback(async (cat = activeCategory) => {
+  const loadAll = useCallback(async (cat = activeCategory, background = false) => {
     try {
-      setLoading(true);
+      if (!background) setLoading(true);
       const [arts, dig, stat] = await Promise.all([
         fetchArticles(cat),
         fetchDigest().catch(() => [] as DigestItem[]),
@@ -372,9 +372,18 @@ export default function MainClientApp({
         showToast('Could not reach the backend — is Render awake?');
       }
     } finally {
-      setLoading(false);
+      if (!background) setLoading(false);
     }
   }, [activeCategory]);
+
+  // Keep the visible feed in sync with scheduled backend publications.
+  useEffect(() => {
+    void loadAll(activeCategory, true);
+    const refreshTimer = setInterval(() => {
+      if (!document.hidden) void loadAll(activeCategory, true);
+    }, 60_000);
+    return () => clearInterval(refreshTimer);
+  }, [activeCategory, loadAll]);
 
   // Autonomous trigger if empty
   useEffect(() => {

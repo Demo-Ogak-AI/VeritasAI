@@ -14,6 +14,7 @@ from pydantic import BaseModel
 ARTICLES:         list[dict] = []
 SOURCES:          list[dict] = []
 PIPELINE_RUNNING: bool       = False
+_pipeline_lock = threading.Lock()
 
 LEGACY_SEED_ARTICLE_IDS = set(range(9990, 10000))
 SEED_ARTICLE_IDS = LEGACY_SEED_ARTICLE_IDS
@@ -61,34 +62,49 @@ def _save_cache():
         print(f"[Pipeline] Cache save failed: {exc}")
 
 def _boot_pipeline():
-    """Auto-run ingest + generate on cold start so articles are ready immediately."""
-    global PIPELINE_RUNNING
-    if PIPELINE_RUNNING or not os.getenv("GROQ_API_KEY", "").strip():
+    """Refresh the feed on startup, including when cached articles already exist."""
+    if not os.getenv("GROQ_API_KEY", "").strip():
         return
-    PIPELINE_RUNNING = True
     try:
-        if _load_cache() and len(ARTICLES) > 0:
-            print("[Boot] Loaded fresh articles from cache. Skipping auto-warm.")
-            return
-
-        import ingestion, pipeline
-        print("[Boot] Auto-warming: RSS ingestion...")
-        ingestion.ingest_all(SOURCES)
-        print("[Boot] Auto-warming: AI pipeline...")
-        pipeline.run_pipeline(SOURCES, ARTICLES, SEED_ARTICLE_IDS)
-        _save_cache()
-        print("[Boot] Warm-up complete.")
+        _run_full_pipeline()
     except Exception as exc:
-        print(f"[Boot] Warm-up error: {repr(exc)}")
-    finally:
-        PIPELINE_RUNNING = False
+        print(f"[Boot] Refresh failed: {exc!r}")
+
+
+def _scheduled_pipeline_loop(stop_event: threading.Event) -> None:
+    """Periodically ingest RSS and publish articles from newly discovered sources."""
+    try:
+        interval = int(os.getenv("NEWS_REFRESH_INTERVAL_SECONDS", "900"))
+        if interval < 60:
+            print("[Scheduler] NEWS_REFRESH_INTERVAL_SECONDS must be at least 60; using 900.")
+            interval = 900
+    except ValueError:
+        print("[Scheduler] Invalid NEWS_REFRESH_INTERVAL_SECONDS; using 900.")
+        interval = 900
+
+    while not stop_event.wait(interval):
+        if os.getenv("GROQ_API_KEY", "").strip():
+            print(f"[Scheduler] Starting scheduled refresh (interval: {interval}s).")
+            try:
+                _run_full_pipeline()
+            except Exception as exc:
+                print(f"[Scheduler] Refresh failed: {exc!r}")
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Fire-and-forget: start pipeline in background thread on every cold start
+    stop_event = threading.Event()
     threading.Thread(target=_boot_pipeline, daemon=True).start()
-    yield
+    scheduler = threading.Thread(
+        target=_scheduled_pipeline_loop,
+        args=(stop_event,),
+        daemon=True,
+    )
+    scheduler.start()
+    try:
+        yield
+    finally:
+        stop_event.set()
 
 
 app = FastAPI(
@@ -419,6 +435,9 @@ def trigger_ingest(background_tasks: BackgroundTasks):
 # ── Pipeline (articles only) ───────────────────────────────────────────────────
 def _run_articles_only():
     global PIPELINE_RUNNING
+    if not _pipeline_lock.acquire(blocking=False):
+        print("[Pipeline] Another pipeline run is already active.")
+        return
     PIPELINE_RUNNING = True
     try:
         import pipeline
@@ -426,6 +445,7 @@ def _run_articles_only():
         _save_cache()
     finally:
         PIPELINE_RUNNING = False
+        _pipeline_lock.release()
 
 @app.post("/api/pipeline/run")
 def trigger_pipeline(background_tasks: BackgroundTasks):
@@ -444,6 +464,9 @@ def trigger_pipeline(background_tasks: BackgroundTasks):
 # ── Full Pipeline (ingest + generate) — single click ──────────────────────────
 def _run_full_pipeline():
     global PIPELINE_RUNNING
+    if not _pipeline_lock.acquire(blocking=False):
+        print("[Pipeline] Another pipeline run is already active.")
+        return
     PIPELINE_RUNNING = True
     try:
         import ingestion, pipeline
@@ -455,6 +478,7 @@ def _run_full_pipeline():
         print("[Full Pipeline] Complete.")
     finally:
         PIPELINE_RUNNING = False
+        _pipeline_lock.release()
 
 
 @app.post("/api/pipeline/full")

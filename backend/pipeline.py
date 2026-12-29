@@ -359,8 +359,6 @@ def run_pipeline(
     import threading
     from concurrent.futures import ThreadPoolExecutor, as_completed
 
-    seed_article_ids = seed_article_ids or set()
-
     client = _get_llm_client()
     if not client:
         print("[Pipeline] ERROR: GROQ_API_KEY not configured.")
@@ -379,24 +377,25 @@ def run_pipeline(
         print("[Pipeline] No sources found. Run ingestion first.")
         return
 
-    # Group by category
+    reported_source_urls = {
+        source.get("url")
+        for article in in_memory_articles
+        for source in (article.get("provenance_metadata") or {}).get("sources", [])
+        if source.get("url")
+    }
+
+    # Only use sources that have not already appeared in a published article.
     by_category: dict[str, list] = {}
     for s in in_memory_sources:
+        if not s.get("url") or s["url"] in reported_source_urls:
+            continue
         cat = s.get("category", "general")
         by_category.setdefault(cat, []).append(s)
 
-    # Only process categories that don't already have an article
-    pending = [
-        (cat, srcs)
-        for cat, srcs in by_category.items()
-        if not any(
-            a.get("category") == cat and a.get("id") not in seed_article_ids
-            for a in in_memory_articles
-        )
-    ]
+    pending = list(by_category.items())
 
     if not pending:
-        print("[Pipeline] All categories already have articles. Nothing to do.")
+        print("[Pipeline] No unreported sources found.")
         return
 
     id_lock = threading.Lock()

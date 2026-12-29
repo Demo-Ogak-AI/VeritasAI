@@ -76,7 +76,7 @@ const BASE = (() => {
 })();
 
 async function apiFetch<T>(path: string, options?: RequestInit): Promise<T> {
-  const res = await fetch(`${BASE}${path}`, options);
+  const res = await fetch(`${BASE}${path}`, { cache: 'no-store', ...options });
   if (!res.ok) {
     let errDetail = `${res.statusText}`;
     try {

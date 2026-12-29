@@ -29,12 +29,14 @@ Veritas AI is designed to be hosted globally with zero database required:
    - Set Environment Variables: 
      - `GROQ_API_KEY`: Your free key from console.groq.com
      - `VIRLO_API_KEY`: (Optional) Your Virlo Developer key
-   - Add a ping tool like UptimeRobot to your `/health` endpoint to prevent cold starts.
+     - `NEWS_REFRESH_INTERVAL_SECONDS`: (Optional) interval between automatic RSS refreshes; defaults to 900 seconds (15 minutes).
+   - The backend refreshes on startup and every 15 minutes while running. Use an uptime monitor to ping `/health` regularly if your Render plan sleeps; a sleeping service cannot run its in-process schedule.
 
 2. **Frontend (Vercel):**
    - Deploy the `frontend/` folder to Vercel.
    - Set Environment Variable:
-     - `VITE_API_BASE`: `https://your-render-app.onrender.com`
+     - `NEXT_PUBLIC_API_BASE`: `https://your-render-app.onrender.com`
+   - The browser feed checks for new articles once per minute.
    - Future deployments of the frontend will automatically connect to the live AI backend.
 
 ## 💻 Local Development Setup
